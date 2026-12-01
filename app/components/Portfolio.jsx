@@ -129,7 +129,7 @@ export const Portfolio = () => {
       title: "Retail & Logistics Command Center",
       shortTitle: "Retail & Logistics Analytics",
       subtitle: "Business Intelligence & Supply Chain",
-      image: "/retail-logistics/Retail & Logistics Command Center.png",
+      image: "/assets/cover.png",
       imagePosition: "center center",
       tags: [
         "Tableau",
