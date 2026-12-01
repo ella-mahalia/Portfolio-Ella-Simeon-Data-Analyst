@@ -123,9 +123,29 @@ export const Portfolio = () => {
         "Evaluated customer behavior and loyalty program performance using segmentation and experimentation techniques to understand differences in engagement and measure business impact.",
       type: "Analytics Project",
     },
+
+    {
+      id: 7,
+      title: "Retail & Logistics Command Center",
+      shortTitle: "Retail & Logistics Analytics",
+      subtitle: "Business Intelligence & Supply Chain",
+      image: "/retail-logistics/cover.png",
+      imagePosition: "center center",
+      tags: [
+        "Tableau",
+        "Data Modeling",
+        "Data Validation",
+        "Supply Chain Analytics",
+        "KPI Development",
+      ],
+      description:
+        "Developed an interactive retail and logistics analytics solution integrating six datasets to evaluate customer retention, delivery performance, freight expenditure, and revenue against business targets. Conducted data quality assessments and developed a centralized dashboard to support operational decision-making.",
+      link: "/retail-logistics/index.html",
+      type: "Featured Case Study",
+  },
   ];
 
-  const [activeProjectId, setActiveProjectId] = useState(1);
+  const [activeProjectId, setActiveProjectId] = useState(7);
 
   const activeProject =
     projects.find((project) => project.id === activeProjectId) ||
