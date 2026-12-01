@@ -1,1 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail & Logistics Command Center | Ella Simeon</title>
 
+<style>
+:root {
+  --background: #100e12;
+  --surface: #19151d;
+  --border: #332a36;
+  --accent: #e78ab8;
+  --text: #f5f1f5;
+  --muted: #aaa2ae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1200px;
+  width: 90%;
+  margin: auto;
+}
+
+nav {
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back-link {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.hero {
+  padding: 90px 0 60px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin: 20px 0;
+  max-width: 950px;
+}
+
+h2 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin: 10px 0 20px;
+}
+
+h3 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.hero-description {
+  max-width: 800px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.tag {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 7px 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #100e12;
+  padding: 13px 22px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.cover {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 40px 0;
+}
+
+.metric {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.metric strong {
+  display: block;
+  color: var(--accent);
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.metric span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+section {
+  padding: 55px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+section p {
+  color: var(--muted);
+}
+
+.section-number {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.panel p {
+  margin-bottom: 0;
+}
+
+.dataset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.dataset {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.dataset strong {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.dataset span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+}
+
+th, td {
+  text-align: left;
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--accent);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+td {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dashboard-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-top: 30px;
+}
+
+.dashboard-card img {
+  width: 100%;
+  display: block;
+}
+
+.dashboard-description {
+  padding: 25px;
+}
+
+.dashboard-description p {
+  margin-bottom: 0;
+}
+
+.embed-container {
+  padding: 45px 25px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 45px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 50px;
+  }
+
+  h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .grid,
+  .metrics,
+  .dataset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-content {
+    gap: 20px;
+  }
+
+  section {
+    padding: 35px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-content">
+    <strong>Ella Simeon<span class="accent">.</span></strong>
+    <a class="back-link" href="/#portfolio">
+      &larr; Back to Portfolio
+    </a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <header class="hero">
+
+    <span class="eyebrow">
+      Featured Case Study / Business Intelligence
+    </span>
+
+    <h1>
+      Retail & Logistics
+      <span class="accent">Command Center.</span>
+    </h1>
+
+    <p class="hero-description">
+      An end-to-end analytics solution designed to
+      transform fragmented retail and logistics data
+      into meaningful insights across customer behavior,
+      delivery operations, freight expenditure, and
+      revenue performance.
+    </p>
+
+    <div class="tags">
+      <span class="tag">Tableau</span>
+      <span class="tag">Data Modeling</span>
+      <span class="tag">Data Validation</span>
+      <span class="tag">Supply Chain Analytics</span>
+      <span class="tag">Business Intelligence</span>
+    </div>
+
+    <a class="button" href="#dashboard">
+      Explore Dashboard &darr;
+    </a>
+
+  </header>
+
+  <img class="cover"
+       src="./cover.png"
+       alt="Retail and Logistics Command Center"
+       onerror="this.hidden=true">
+
+  <div class="metrics">
+
+    <div class="metric">
+      <strong>06</strong>
+      <span>Integrated Data Sources</span>
+    </div>
+
+    <div class="metric">
+      <strong>04</strong>
+      <span>Analytical Dashboards</span>
+    </div>
+
+    <div class="metric">
+      <strong>01</strong>
+      <span>Centralized Analytics Solution</span>
+    </div>
+
+  </div>
+
+  <section id="overview">
+
+    <span class="section-number">01 / OVERVIEW</span>
+
+    <h2>Project Overview</h2>
+
+    <p>
+      Retail and logistics operations generate data
+      across multiple business functions, making it
+      difficult to evaluate performance through a
+      single reporting source.
+    </p>
+
+    <p>
+      This project explores how customer, shipment,
+      product, freight, and revenue data can be
+      integrated into a centralized interactive
+      analytics platform. The solution provides
+      multiple perspectives on operational performance
+      while allowing users to explore underlying trends.
+    </p>
+
+    <div class="grid">
+
+      <div class="panel">
+        <h3>Business Problem</h3>
+        <p>
+          Fragmented datasets create challenges when
+          monitoring operational costs, customer
+          behavior, delivery efficiency, and revenue
+          against business targets.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Analytical Solution</h3>
+        <p>
+          A centralized Tableau dashboard that brings
+          together multiple business dimensions to
+          support consistent performance analysis
+          and informed decision-making.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="data">
+
+    <span class="section-number">02 / DATA SOURCES</span>
+
+    <h2>Understanding the Data</h2>
+
+    <p>
+      The analytical framework integrates six datasets
+      representing different areas of retail and
+      logistics operations.
+    </p>
+
+    <div class="dataset-grid">
+
+      <div class="dataset">
+        <strong>Customers</strong>
+        <span>Customer information and segmentation.</span>
+      </div>
+
+      <div class="dataset">
+        <strong>Products</strong>
+        <span>Product-level attributes and performance.</span>
+      </div>
+
+      <div class="dataset">
+        <strong>Factories</strong>
+        <span>Production and factory information.</span>
+      </div>
+
+      <div class="dataset">
+        <strong>Shipments</strong>
+        <span>Shipment activity and delivery records.</span>
+      </div>
+
+      <div class="dataset">
+        <strong>Freight Rates</strong>
+        <span>Transportation and freight cost information.</span>
+      </div>
+
+      <div class="dataset">
+        <strong>Monthly Targets</strong>
+        <span>Business performance benchmarks.</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="quality">
+
+    <span class="section-number">03 / DATA VALIDATION</span>
+
+    <h2>Data Quality Assessment</h2>
+
+    <p>
+      Before developing the dashboard, an exploratory
+      assessment was conducted to identify potential
+      inconsistencies that could affect reporting
+      accuracy and KPI reliability.
+    </p>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Data Quality Finding</th>
+            <th>Potential Business Impact</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Duplicate shipment identifiers</td>
+            <td>
+              Potential inflation of shipment counts
+              and financial metrics.
+            </td>
+          </tr>
+
+          <tr>
+            <td>Unmatched customer identifiers</td>
+            <td>
+              Incomplete customer-level analysis.
+            </td>
+          </tr>
+
+          <tr>
+            <td>Missing product identifiers</td>
+            <td>
+              Limitations in product performance
+              reporting.
+            </td>
+          </tr>
+
+          <tr>
+            <td>Incomplete delivery dates</td>
+            <td>
+              Potential inconsistencies in delivery
+              duration and on-time performance metrics.
+            </td>
+          </tr>
+
+          <tr>
+            <td>Missing regional targets</td>
+            <td>
+              Incomplete actual-versus-target
+              performance comparisons.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      These findings informed the analytical approach
+      by highlighting the importance of record
+      completeness, consistent identifiers, and
+      appropriate metric definitions.
+    </p>
+
+  </section>
+
+  <section id="model">
+
+    <span class="section-number">04 / DATA MODELING</span>
+
+    <h2>Building the Analytical Framework</h2>
+
+    <p>
+      The data model connects operational shipment
+      records with supporting business datasets,
+      enabling analysis across customer, product,
+      factory, transportation, and geographic dimensions.
+    </p>
+
+    <div class="grid">
+
+      <div class="panel">
+
+        <h3>Dataset Relationships</h3>
+
+        <p>
+          Established relationships between datasets
+          to support multidimensional analysis while
+          accounting for differences in data granularity.
+        </p>
+
+      </div>
+
+      <div class="panel">
+
+        <h3>Performance Benchmarking</h3>
+
+        <p>
+          Incorporated monthly targets into the
+          analytical framework to support comparisons
+          between actual revenue and business objectives.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="dashboard">
+
+    <span class="section-number">05 / DASHBOARD DEVELOPMENT</span>
+
+    <h2>The Logistics Command Center</h2>
+
+    <p>
+      The dashboard is organized into four analytical
+      sections, each focused on a distinct area of
+      business performance.
+    </p>
+
+    <article class="dashboard-card">
+
+      <img src="./customer-insights.png"
+           alt="Customer Insights Dashboard"
+           loading="lazy"
+           onerror="this.hidden=true">
+
+      <div class="dashboard-description">
+
+        <span class="eyebrow">Dashboard 01</span>
+
+        <h3>Customer Insights</h3>
+
+        <p>
+          Examines customer lifetime value,
+          top-performing customers, purchasing
+          behavior, and retention patterns through
+          cohort-based analysis.
+        </p>
+
+      </div>
+
+    </article>
+
+    <article class="dashboard-card">
+
+      <img src="./delivery-performance.png"
+           alt="Delivery Performance Dashboard"
+           loading="lazy"
+           onerror="this.hidden=true">
+
+      <div class="dashboard-description">
+
+        <span class="eyebrow">Dashboard 02</span>
+
+        <h3>Delivery Performance</h3>
+
+        <p>
+          Evaluates shipment activity, delivery status,
+          transit duration, and on-time delivery
+          performance to identify opportunities for
+          operational improvement.
+        </p>
+
+      </div>
+
+    </article>
+
+    <article class="dashboard-card">
+
+      <img src="./freight-logistics.png"
+           alt="Freight and Logistics Dashboard"
+           loading="lazy"
+           onerror="this.hidden=true">
+
+      <div class="dashboard-description">
+
+        <span class="eyebrow">Dashboard 03</span>
+
+        <h3>Freight & Logistics</h3>
+
+        <p>
+          Analyzes freight expenditure, carrier-level
+          cost differences, monthly transportation
+          trends, and cumulative logistics costs.
+        </p>
+
+      </div>
+
+    </article>
+
+    <article class="dashboard-card">
+
+      <img src="./revenue-performance.png"
+           alt="Revenue Performance Dashboard"
+           loading="lazy"
+           onerror="this.hidden=true">
+
+      <div class="dashboard-description">
+
+        <span class="eyebrow">Dashboard 04</span>
+
+        <h3>Revenue Performance</h3>
+
+        <p>
+          Monitors actual revenue against monthly
+          targets, identifies sales trends, and
+          evaluates product contribution to overall
+          revenue through Pareto analysis.
+        </p>
+
+      </div>
+
+    </article>
+
+  </section>
+
+  <section id="interactive">
+
+    <span class="section-number">06 / INTERACTIVE EXPERIENCE</span>
+
+    <h2>Explore the Interactive Dashboard</h2>
+
+    <div class="embed-container">
+
+      <!-- Replace this container with the Tableau
+           Public embed code once the workbook
+           has been approved for public sharing. -->
+
+      <h3>Tableau Interactive Experience</h3>
+
+      <p>
+        Explore the dashboard sections and analytical
+        methodology presented above.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section id="impact">
+
+    <span class="section-number">07 / BUSINESS APPLICATION</span>
+
+    <h2>From Analytics to Business Value</h2>
+
+    <div class="grid">
+
+      <div class="panel">
+        <h3>Customer Retention</h3>
+        <p>
+          Support customer segmentation and retention
+          strategies by evaluating customer value
+          and engagement patterns.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Operational Efficiency</h3>
+        <p>
+          Identify delivery performance patterns and
+          potential opportunities to improve
+          fulfillment processes.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Cost Optimization</h3>
+        <p>
+          Evaluate freight expenditure and carrier
+          performance to inform transportation
+          cost-management decisions.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Revenue Monitoring</h3>
+        <p>
+          Assess performance against targets and
+          identify products contributing most
+          significantly to revenue.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="conclusion">
+
+    <span class="section-number">08 / CONCLUSION</span>
+
+    <h2>Project Takeaways</h2>
+
+    <p>
+      This project demonstrates the process of
+      transforming multiple operational datasets
+      into a centralized business intelligence solution.
+      By combining data quality assessment, data modeling,
+      KPI development, and interactive visualization,
+      the analytical framework provides a foundation
+      for evaluating retail and logistics performance.
+    </p>
+
+    <a class="button" href="/#portfolio">
+      &larr; View More Projects
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  Designed and developed by Ella Simeon &copy; 2026
+</footer>
+
+</body>
+</html>
