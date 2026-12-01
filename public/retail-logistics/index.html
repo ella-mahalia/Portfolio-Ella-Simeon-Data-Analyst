@@ -413,16 +413,29 @@ h2 {
 }
 
 .viz {
-    overflow: auto;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
     background: white;
     border: 1px solid #50575b;
     border-top: none;
     border-radius: 0 0 8px 8px;
-    min-height: 350px;
+    min-height: 0;
+}
+
+.viz-scale {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    height: 1107px;
+    transform-origin: top left;
 }
 
 tableau-viz {
     display: block;
+    width: 1920px;
+    height: 1107px;
 }
 
 .dashboard-note {
@@ -920,26 +933,29 @@ footer a {
 
         </div>
 
-        <div class="viz">
+        <div class="viz" id="dashboardWrapper">
 
-            <tableau-viz
-                id="logisticsDashboard"
-                src="https://public.tableau.com/views/LogisticsCommandCenter/LogisticsCommandCenter"
-                width="1920"
-                height="1107"
-                toolbar="bottom"
-                hide-tabs>
-            </tableau-viz>
+    <div class="viz-scale" id="dashboardScale">
 
-        </div>
+        <tableau-viz
+            id="logisticsDashboard"
+            src="https://public.tableau.com/views/LogisticsCommandCenter/LogisticsCommandCenter"
+            width="1920"
+            height="1107"
+            device="desktop"
+            toolbar="bottom"
+            hide-tabs>
+        </tableau-viz>
 
-        <p class="dashboard-note">
-            Designed for desktop exploration. Scroll
-            horizontally to view the full dashboard or
-            open it directly in Tableau Public.
-            If the KPI extension does not load, use
-            the full dashboard link above.
-        </p>
+    </div>
+
+</div>
+
+<p class="dashboard-note">
+    The dashboard automatically scales to fit your screen.
+    For the best interactive experience, explore on a
+    desktop or open directly in Tableau Public.
+</p>
 
     </div>
 
