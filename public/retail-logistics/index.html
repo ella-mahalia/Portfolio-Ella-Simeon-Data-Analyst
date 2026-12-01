@@ -2,1558 +2,2545 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Retail & Logistics Command Center | Ella Simeon</title>
-
-    <meta name="description" content="An end-to-end retail and logistics analytics case study developed using Tableau, data modeling, and business intelligence.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
-
-    <style>
-        :root {
-            --background: #0c0b0e;
-            --surface: #151318;
-            --surface-light: #1d1920;
-            --pink: #efa6cb;
-            --pink-dark: #c77ba4;
-            --text: #f5f2f5;
-            --muted: #aaa3ae;
-            --border: rgba(255, 255, 255, 0.10);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 100px;
-        }
-
-        body {
-            background: var(--background);
-            color: var(--text);
-            font-family: "DM Sans", sans-serif;
-            line-height: 1.75;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: "Manrope", sans-serif;
-            line-height: 1.25;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        a:focus-visible {
-            outline: 2px solid var(--pink);
-            outline-offset: 5px;
-        }
-
-        .container {
-            width: min(1240px, 90%);
-            margin: 0 auto;
-        }
-
-        /* NAVIGATION */
-
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(12, 11, 14, 0.94);
-            backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-inner {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-        }
-
-        .brand {
-            font-family: "Manrope", sans-serif;
-            font-size: 19px;
-            font-weight: 800;
-        }
-
-        .brand span {
-            color: var(--pink);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 26px;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .nav-links a:hover {
-            color: var(--pink);
-        }
-
-        .back-link {
-            color: var(--pink);
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        /* HERO */
-
-        .hero {
-            padding: 105px 0 65px;
-            background: radial-gradient(
-                ellipse at top right,
-                rgba(239, 166, 203, 0.09),
-                transparent 55%
-            );
-        }
-
-        .eyebrow {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--pink);
-            font-size: 11px;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 2.5px;
-            margin-bottom: 24px;
-        }
-
-        .eyebrow::before {
-            content: "";
-            height: 1px;
-            width: 34px;
-            background: var(--pink);
-        }
-
-        .hero h1 {
-            font-size: clamp(42px, 6.5vw, 84px);
-            letter-spacing: -3px;
-            font-weight: 800;
-            max-width: 1000px;
-        }
-
-        .hero h1 span {
-            color: var(--pink);
-        }
-
-        .hero-description {
-            max-width: 800px;
-            margin-top: 26px;
-            color: var(--muted);
-            font-size: 19px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 28px;
-        }
-
-        .tag {
-            padding: 7px 15px;
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 36px;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 13px 23px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 13px;
-            transition: 0.2s ease;
-        }
-
-        .button-primary {
-            background: var(--pink);
-            color: #161016;
-        }
-
-        .button-primary:hover {
-            background: #ffd0e8;
-            transform: translateY(-2px);
-        }
-
-        .button-secondary {
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .button-secondary:hover {
-            border-color: var(--pink);
-            color: var(--pink);
-        }
-
-        /* PROJECT METADATA */
-
-        .metadata {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .metadata-item {
-            padding: 26px 22px;
-            border-right: 1px solid var(--border);
-        }
-
-        .metadata-item:last-child {
-            border-right: none;
-        }
-
-        .metadata-label {
-            color: var(--muted);
-            text-transform: uppercase;
-            font-size: 10px;
-            letter-spacing: 1.6px;
-            margin-bottom: 8px;
-        }
-
-        .metadata-value {
-            font-size: 16px;
-            font-weight: 700;
-        }
-
-        /* SECTIONS */
-
-        .section {
-            padding: 75px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .section-number {
-            font-size: 11px;
-            color: var(--pink);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: 700;
-            margin-bottom: 13px;
-        }
-
-        .section-title {
-            font-size: clamp(29px, 4vw, 43px);
-            letter-spacing: -1.3px;
-            margin-bottom: 20px;
-        }
-
-        .section-description {
-            color: var(--muted);
-            max-width: 850px;
-            font-size: 16px;
-            margin-bottom: 32px;
-        }
-
-        .section p {
-            color: var(--muted);
-        }
-
-        .grid-two {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .grid-three {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 28px;
-        }
-
-        .card h3 {
-            font-size: 19px;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .card-number {
-            color: var(--pink);
-            font-size: 30px;
-            font-weight: 800;
-            margin-bottom: 17px;
-        }
-
-        /* TABLEAU DASHBOARD */
-
-        .dashboard-section {
-            padding: 75px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .dashboard-container {
-            width: min(1750px, 96%);
-            margin: 32px auto 0;
-        }
-
-        .dashboard-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            background: var(--surface);
-            padding: 16px 20px;
-            border: 1px solid var(--border);
-            border-radius: 12px 12px 0 0;
-        }
-
-        .dashboard-status {
-            display: flex;
-            gap: 9px;
-            align-items: center;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--pink);
-            border-radius: 50%;
-        }
-
-        .dashboard-toolbar a {
-            color: var(--pink);
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .tableau-container {
-            width: 100%;
-            overflow: auto;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-top: none;
-            border-radius: 0 0 12px 12px;
-        }
-
-        tableau-viz {
-            display: block;
-            width: 100%;
-            min-height: 900px;
-        }
-
-        .dashboard-note {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 15px;
-            text-align: center;
-        }
-
-        /* DATA QUALITY TABLE */
-
-        .table-wrapper {
-            overflow-x: auto;
-            margin-top: 25px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 650px;
-        }
-
-        th {
-            padding: 18px 20px;
-            background: var(--surface-light);
-            color: var(--pink);
-            text-align: left;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        td {
-            padding: 20px;
-            font-size: 14px;
-            color: var(--muted);
-            border-top: 1px solid var(--border);
-        }
-
-        td:first-child {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        tbody tr:hover {
-            background: var(--surface);
-        }
-
-        /* DATA MODEL */
-
-        .model-container {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 35px;
-        }
-
-        .model-heading {
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-        }
-
-        .fact-table {
-            max-width: 300px;
-            margin: 0 auto;
-            background: rgba(239, 166, 203, 0.1);
-            border: 1px solid var(--pink-dark);
-            padding: 23px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .fact-table h3 {
-            color: var(--pink);
-            margin-bottom: 6px;
-        }
-
-        .fact-table p {
-            font-size: 12px;
-        }
-
-        .model-connector {
-            width: 1px;
-            height: 30px;
-            background: var(--pink-dark);
-            margin: auto;
-        }
-
-        .dimension-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-        }
-
-        .dimension {
-            background: var(--surface-light);
-            padding: 18px 10px;
-            border: 1px solid var(--border);
-            text-align: center;
-            border-radius: 8px;
-        }
-
-        .dimension h4 {
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .dimension p {
-            font-size: 11px;
-        }
-
-        .model-note {
-            text-align: center;
-            font-size: 12px;
-            margin-top: 25px;
-        }
-
-        /* ANALYTICAL AREAS */
-
-        .analysis-card {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .analysis-label {
-            color: var(--pink);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            margin-bottom: 14px;
-        }
-
-        .analysis-card ul {
-            padding-left: 18px;
-            margin-top: 18px;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .analysis-card li {
-            margin-bottom: 7px;
-        }
-
-        .analysis-card li::marker {
-            color: var(--pink);
-        }
-
-        /* METHODOLOGY */
-
-        .timeline {
-            border-left: 1px solid var(--border);
-            margin-left: 8px;
-            padding-left: 30px;
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-bottom: 30px;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .timeline-item::before {
-            content: "";
-            position: absolute;
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: var(--pink);
-            left: -36px;
-            top: 7px;
-        }
-
-        .timeline-item h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
-        }
-
-        .timeline-item p {
-            font-size: 14px;
-            max-width: 850px;
-        }
-
-        /* CONCLUSION */
-
-        .conclusion-box {
-            background: linear-gradient(
-                120deg,
-                rgba(239, 166, 203, 0.09),
-                var(--surface)
-            );
-            border: 1px solid rgba(239, 166, 203, 0.22);
-            border-radius: 14px;
-            padding: 40px;
-        }
-
-        .conclusion-box h2 {
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
-
-        .conclusion-box p {
-            max-width: 900px;
-        }
-
-        .disclaimer {
-            margin-top: 25px;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        /* FOOTER */
-
-        footer {
-            padding: 35px 0;
-        }
-
-        .footer-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 900px) {
-            .nav-links {
-                display: none;
-            }
-
-            .metadata {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .metadata-item:nth-child(2) {
-                border-right: none;
-            }
-
-            .metadata-item:nth-child(-n+2) {
-                border-bottom: 1px solid var(--border);
-            }
-
-            .grid-three {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .dimension-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .hero h1 {
-                letter-spacing: -2px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .hero {
-                padding: 65px 0 45px;
-            }
-
-            .hero-description {
-                font-size: 16px;
-            }
-
-            .section,
-            .dashboard-section {
-                padding: 50px 0;
-            }
-
-            .grid-two,
-            .grid-three {
-                grid-template-columns: 1fr;
-            }
-
-            .card {
-                padding: 23px;
-            }
-
-            .model-container {
-                padding: 20px;
-            }
-
-            .dashboard-toolbar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .tableau-container tableau-viz {
-                min-width: 900px;
-            }
-
-            .conclusion-box {
-                padding: 26px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Retail & Logistics Command Center | Ella Simeon</title>
+
+<meta name="description" content="An interactive Tableau business intelligence case study covering retail revenue, customer value, freight costs and delivery performance.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+
+<style>
+
+/* ==============================
+   GLOBAL STYLING
+============================== */
+
+:root {
+    --background: #f8f7f4;
+    --surface: #ffffff;
+    --stone: #eae6df;
+    --accent: #762e3e;
+    --accent-dark: #54202d;
+    --charcoal: #262c30;
+    --text: #202529;
+    --muted: #62676b;
+    --border: #dddcd7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+h1, h2, h3, h4, p {
+    margin-top: 0;
+}
+
+h1, h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+h3, h4 {
+    line-height: 1.4;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+p {
+    color: var(--muted);
+}
+
+.wrap {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248, 247, 244, 0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+}
+
+.links a {
+    color: var(--muted);
+}
+
+.links a:hover {
+    color: var(--accent);
+}
+
+.back-link {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   HERO
+============================== */
+
+.hero {
+    padding: 85px 0 50px;
+    background: var(--stone);
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    letter-spacing: -3px;
+    max-width: 1000px;
+    margin-bottom: 25px;
+}
+
+.lede {
+    max-width: 850px;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.tag {
+    border: 1px solid #cfc9c1;
+    background: #f7f5f0;
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    padding: 13px 22px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    background: white;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.primary {
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.primary:hover {
+    background: var(--accent-dark);
+}
+
+
+/* ==============================
+   PROJECT STATISTICS
+============================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 45px;
+    background: white;
+    border: 1px solid #d4cec5;
+}
+
+.stat {
+    padding: 26px;
+    border-right: 1px solid #d4cec5;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat strong {
+    display: block;
+    font-family: "Playfair Display", serif;
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--accent);
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* ==============================
+   GENERAL SECTIONS
+============================== */
+
+section {
+    padding: 65px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+section.alt {
+    background: #f0eee9;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    letter-spacing: -1px;
+    margin-bottom: 22px;
+    max-width: 950px;
+}
+
+.section-description {
+    max-width: 900px;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+.grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 27px;
+    box-shadow: 0 2px 8px rgba(32, 37, 41, 0.025);
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.card ul {
+    color: var(--muted);
+    padding-left: 19px;
+    font-size: 14px;
+}
+
+.card li {
+    margin-bottom: 9px;
+}
+
+.card li::marker {
+    color: var(--accent);
+}
+
+.card-number {
+    color: var(--accent);
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+}
+
+
+/* ==============================
+   TABLEAU DASHBOARD
+============================== */
+
+#dashboard {
+    background: var(--charcoal);
+    color: white;
+}
+
+#dashboard h2 {
+    color: white;
+}
+
+#dashboard p {
+    color: #d5d9da;
+}
+
+#dashboard .eyebrow {
+    color: #e2b6a2;
+}
+
+.dashboard {
+    width: min(1920px, 96%);
+    margin: 30px auto 0;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #353c40;
+    border: 1px solid #50575b;
+    border-radius: 8px 8px 0 0;
+    padding: 16px 20px;
+    font-size: 13px;
+}
+
+.toolbar a {
+    color: #f1cbb9;
+    font-weight: 600;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #98bca3;
+    border-radius: 50%;
+}
+
+.viz {
+    overflow: auto;
+    background: white;
+    border: 1px solid #50575b;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    min-height: 350px;
+}
+
+tableau-viz {
+    display: block;
+}
+
+.dashboard-note {
+    font-size: 12px;
+    margin-top: 14px;
+    text-align: center;
+}
+
+
+/* ==============================
+   DATA TABLES
+============================== */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    text-align: left;
+    padding: 18px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-size: 11px;
+    color: var(--accent-dark);
+    background: var(--stone);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+td {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+td:first-child {
+    color: var(--text);
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #faf9f6;
+}
+
+
+/* ==============================
+   DATA ARCHITECTURE
+============================== */
+
+.diagram {
+    overflow: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.diagram svg {
+    display: block;
+    width: 100%;
+    min-width: 700px;
+    height: auto;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-line {
+    width: 30px;
+    border-top: 2px solid #8a8e90;
+}
+
+.legend-line.dashed {
+    border-top: 2px dashed var(--accent);
+}
+
+
+/* ==============================
+   CALCULATED FIELDS
+============================== */
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f0eee9;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 17px;
+    line-height: 1.7;
+    margin: 16px 0;
+}
+
+code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    color: var(--accent-dark);
+}
+
+.formula-label {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+
+/* ==============================
+   METHODOLOGY
+============================== */
+
+.timeline {
+    border-left: 1px solid #c8b9b1;
+    margin-left: 10px;
+    padding-left: 32px;
+    margin-top: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 28px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.timeline-item p {
+    font-size: 14px;
+    max-width: 900px;
+}
+
+
+/* ==============================
+   ANALYTICAL AREAS
+============================== */
+
+.analysis-card {
+    padding: 30px;
+    border-top: 3px solid var(--accent);
+}
+
+.analysis-label {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-bottom: 15px;
+}
+
+.business-value {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.business-value strong {
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* ==============================
+   LIMITATIONS & CONCLUSION
+============================== */
+
+.callout {
+    background: #eeeae4;
+    border-left: 3px solid var(--accent);
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.callout h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.callout p:last-child {
+    margin-bottom: 0;
+}
+
+.conclusion {
+    background: var(--stone);
+    padding: 40px;
+    border: 1px solid #d4cec5;
+    border-radius: 6px;
+}
+
+.conclusion h2 {
+    margin-bottom: 20px;
+}
+
+.conclusion p {
+    max-width: 950px;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    padding: 30px 0;
+    background: var(--charcoal);
+    color: #e1e3e3;
+    font-size: 12px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer a {
+    color: #f1cbb9;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+
+    .links {
+        display: none;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .stats,
+    .grid.three,
+    .grid.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .stat:nth-child(-n+2) {
+        border-bottom: 1px solid #d4cec5;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 42px 0;
+    }
+
+    .grid.two,
+    .grid.three,
+    .grid.four {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .stat {
+        padding: 20px;
+    }
+
+    .stat strong {
+        font-size: 34px;
+    }
+
+    .lede {
+        font-size: 16px;
+    }
+
+    .conclusion {
+        padding: 25px;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .diagram {
+        padding: 14px;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+<!-- ==============================
+     NAVIGATION
+============================== -->
 
-    <nav class="navbar">
-        <div class="container nav-inner">
+<nav>
+    <div class="wrap nav">
 
-            <a href="/" class="brand">
-                Ella<span>.</span>
+        <a class="brand" href="/">
+            Ella<span>.</span>
+        </a>
+
+        <div class="links">
+            <a href="#overview">Overview</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#architecture">Data Model</a>
+            <a href="#calculations">Calculations</a>
+            <a href="#analysis">Analysis</a>
+        </div>
+
+        <a href="/#portfolio" class="back-link">
+            ← Back to Portfolio
+        </a>
+
+    </div>
+</nav>
+
+
+<!-- ==============================
+     HERO
+============================== -->
+
+<header class="hero">
+    <div class="wrap">
+
+        <div class="eyebrow">
+            Business Intelligence Case Study · November 2026
+        </div>
+
+        <h1>
+            Retail & Logistics
+            <span class="accent">Command Center.</span>
+        </h1>
+
+        <p class="lede">
+            An interactive, parameter-driven Tableau solution
+            designed to connect customer revenue, delivery
+            performance, freight expenditure, and regional
+            revenue targets within a centralized analytical
+            experience.
+        </p>
+
+        <div class="tags">
+            <span class="tag">Tableau</span>
+            <span class="tag">Business Intelligence</span>
+            <span class="tag">Data Modeling</span>
+            <span class="tag">LOD Expressions</span>
+            <span class="tag">Table Calculations</span>
+            <span class="tag">Supply Chain Analytics</span>
+        </div>
+
+        <div class="actions">
+
+            <a class="btn primary" href="#dashboard">
+                Explore Interactive Dashboard ↓
             </a>
 
-            <div class="nav-links">
-                <a href="#overview">Overview</a>
-                <a href="#dashboard">Dashboard</a>
-                <a href="#methodology">Methodology</a>
-                <a href="#data-model">Data Model</a>
-                <a href="#insights">Analysis</a>
-            </div>
-
-            <a href="/#portfolio" class="back-link">
-                ← Back to Portfolio
+            <a class="btn" href="#architecture">
+                Explore Technical Approach
             </a>
 
         </div>
-    </nav>
 
+        <div class="stats">
 
-    <!-- HERO -->
-
-    <header class="hero">
-        <div class="container">
-
-            <div class="eyebrow">
-                Featured Case Study — 2026
+            <div class="stat">
+                <strong>6</strong>
+                <span>Business Datasets</span>
             </div>
 
-            <h1>
-                Retail & Logistics
-                <span>Command Center.</span>
-            </h1>
-
-            <p class="hero-description">
-                An end-to-end business intelligence solution
-                that transforms fragmented retail and logistics
-                data into actionable insights across customer
-                performance, delivery operations, freight
-                expenditure, and revenue.
-            </p>
-
-            <div class="tags">
-                <span class="tag">Tableau</span>
-                <span class="tag">Business Intelligence</span>
-                <span class="tag">Data Modeling</span>
-                <span class="tag">Data Validation</span>
-                <span class="tag">Retail Analytics</span>
-                <span class="tag">Supply Chain Analytics</span>
+            <div class="stat">
+                <strong>14</strong>
+                <span>Tableau Worksheets</span>
             </div>
 
-            <div class="hero-actions">
-                <a href="#dashboard" class="button button-primary">
-                    Explore Dashboard ↓
-                </a>
+            <div class="stat">
+                <strong>4</strong>
+                <span>Analytical Categories</span>
+            </div>
 
-                <a href="#methodology" class="button button-secondary">
-                    View Project Methodology
-                </a>
+            <div class="stat">
+                <strong>3</strong>
+                <span>Defined Parameters</span>
             </div>
 
         </div>
-    </header>
+
+    </div>
+</header>
 
 
-    <!-- PROJECT DETAILS -->
+<main>
 
-    <div class="container">
-        <div class="metadata">
+<!-- ==============================
+     INTERACTIVE DASHBOARD
+============================== -->
 
-            <div class="metadata-item">
-                <div class="metadata-label">Project Type</div>
-                <div class="metadata-value">Analytics Case Study</div>
-            </div>
+<section id="dashboard">
 
-            <div class="metadata-item">
-                <div class="metadata-label">Primary Tool</div>
-                <div class="metadata-value">Tableau</div>
-            </div>
+    <div class="wrap">
 
-            <div class="metadata-item">
-                <div class="metadata-label">Industry</div>
-                <div class="metadata-value">Retail & Logistics</div>
-            </div>
-
-            <div class="metadata-item">
-                <div class="metadata-label">Completed</div>
-                <div class="metadata-value">November 2026</div>
-            </div>
-
+        <div class="eyebrow">
+            01 / Interactive Deliverable
         </div>
+
+        <h2>
+            Explore the Logistics Command Center
+        </h2>
+
+        <p class="section-description">
+            Use the navigation sidebar to switch between
+            Customer Insights, Delivery Performance,
+            Freight & Logistics, and Revenue Performance.
+            Explore available filters, interactive charts,
+            and dynamic metric selections to investigate
+            different aspects of business performance.
+        </p>
+
     </div>
 
+    <div class="dashboard">
 
-    <!-- PROJECT OVERVIEW -->
+        <div class="toolbar">
 
-    <section class="section" id="overview">
-        <div class="container">
-
-            <div class="section-number">
-                01 / Project Overview
+            <div class="status">
+                <span class="status-dot"></span>
+                Tableau Public · Interactive Workbook
             </div>
 
-            <h2 class="section-title">
-                Connecting Data to Business Decisions
-            </h2>
-
-            <p class="section-description">
-                Retail and logistics operations generate data
-                across multiple business functions. When these
-                datasets are disconnected, identifying performance
-                trends, evaluating operational efficiency, and
-                monitoring business objectives becomes more
-                challenging.
-            </p>
-
-            <p class="section-description">
-                This project brings customer, product, shipment,
-                factory, freight rate, and monthly target data
-                together into a centralized analytical experience.
-                The objective is to provide an accessible view of
-                commercial and operational performance while
-                accounting for underlying data quality limitations.
-            </p>
-
-            <div class="grid-three">
-
-                <div class="card">
-                    <div class="card-number">06</div>
-                    <h3>Integrated Datasets</h3>
-                    <p>
-                        Multiple operational and commercial
-                        data sources connected into a unified
-                        analytical model.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <div class="card-number">04</div>
-                    <h3>Analytical Areas</h3>
-                    <p>
-                        Customer insights, delivery performance,
-                        freight and logistics, and revenue
-                        performance.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <div class="card-number">01</div>
-                    <h3>Centralized Solution</h3>
-                    <p>
-                        A single interactive command center
-                        designed to support business performance
-                        monitoring and exploration.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- INTERACTIVE TABLEAU DASHBOARD -->
-
-    <section class="dashboard-section" id="dashboard">
-
-        <div class="container">
-
-            <div class="section-number">
-                02 / Interactive Experience
-            </div>
-
-            <h2 class="section-title">
-                Logistics Command Center
-            </h2>
-
-            <p class="section-description">
-                Explore the interactive Tableau dashboard using
-                the available navigation controls, filters, and
-                visualizations to investigate different aspects
-                of retail and logistics performance.
-            </p>
+            <a
+                href="https://public.tableau.com/app/profile/ella.simeon/viz/LogisticsCommandCenter/LogisticsCommandCenter"
+                target="_blank"
+                rel="noopener noreferrer">
+                Open Full Dashboard ↗
+            </a>
 
         </div>
 
-        <div class="dashboard-container">
+        <div class="viz">
 
-            <div class="dashboard-toolbar">
+            <tableau-viz
+                id="logisticsDashboard"
+                src="https://public.tableau.com/views/LogisticsCommandCenter/LogisticsCommandCenter"
+                width="1920"
+                height="1107"
+                toolbar="bottom"
+                hide-tabs>
+            </tableau-viz>
 
-                <div class="dashboard-status">
-                    <span class="status-dot"></span>
-                    Interactive Tableau Dashboard
+        </div>
+
+        <p class="dashboard-note">
+            Designed for desktop exploration. Scroll
+            horizontally to view the full dashboard or
+            open it directly in Tableau Public.
+            If the KPI extension does not load, use
+            the full dashboard link above.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     PROJECT OVERVIEW
+============================== -->
+
+<section id="overview">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            02 / Business Context
+        </div>
+
+        <h2>
+            Connecting Commercial and Operational Performance
+        </h2>
+
+        <p class="section-description">
+            Retail and logistics operations generate information
+            across multiple business functions, including
+            customer purchasing behavior, product sales,
+            transportation costs, shipment activity, and
+            revenue targets.
+        </p>
+
+        <p class="section-description">
+            The objective of this project was to transform
+            disconnected datasets into a centralized
+            business intelligence solution capable of
+            supporting both strategic and operational
+            decision-making.
+        </p>
+
+        <div class="grid four">
+
+            <article class="card">
+                <div class="card-number">01</div>
+                <h3>Customer Intelligence</h3>
+                <p>
+                    Understand customer revenue contribution,
+                    historical customer value, and spending
+                    patterns across signup cohorts.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-number">02</div>
+                <h3>Delivery Operations</h3>
+                <p>
+                    Evaluate shipment volume, delivery status,
+                    transit duration, and carrier benchmark
+                    attainment.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-number">03</div>
+                <h3>Freight Efficiency</h3>
+                <p>
+                    Examine carrier-level transportation
+                    expenditure and monitor monthly and
+                    cumulative freight costs.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-number">04</div>
+                <h3>Revenue Performance</h3>
+                <p>
+                    Compare actual revenue against regional
+                    targets and examine product revenue
+                    concentration.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     DATA ARCHITECTURE
+============================== -->
+
+<section id="architecture" class="alt">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            03 / Data Architecture
+        </div>
+
+        <h2>
+            Building a Connected Analytical Model
+        </h2>
+
+        <p class="section-description">
+            The workbook integrates six business datasets.
+            Shipments serve as the central transactional
+            source, supported by customer, product,
+            factory, and freight rate information.
+            Monthly targets are maintained as a separate
+            data source for regional performance comparisons.
+        </p>
+
+        <div class="diagram">
+
+            <svg viewBox="0 0 1000 420"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <!-- Relationships -->
+
+                <g fill="none"
+                   stroke="#8a8e90"
+                   stroke-width="2">
+
+                    <path d="M220 75 H350 V150"/>
+
+                    <path d="M220 220 H350 V180"/>
+
+                    <path d="M450 210 V290"/>
+
+                    <path d="M550 325 H700"/>
+
+                </g>
+
+                <!-- Cross-source blending -->
+
+                <path
+                    d="M550 170 H700"
+                    stroke="#762e3e"
+                    stroke-width="2"
+                    stroke-dasharray="8 5"
+                    fill="none"/>
+
+                <!-- Customers -->
+
+                <rect x="20" y="35"
+                      width="200" height="80"
+                      rx="5"
+                      fill="#f8f7f4"
+                      stroke="#c9c4bc"/>
+
+                <!-- Freight Rates -->
+
+                <rect x="20" y="180"
+                      width="200" height="80"
+                      rx="5"
+                      fill="#f8f7f4"
+                      stroke="#c9c4bc"/>
+
+                <!-- Shipments -->
+
+                <rect x="350" y="125"
+                      width="200" height="85"
+                      rx="5"
+                      fill="#762e3e"/>
+
+                <!-- Products -->
+
+                <rect x="350" y="290"
+                      width="200" height="75"
+                      rx="5"
+                      fill="#f8f7f4"
+                      stroke="#c9c4bc"/>
+
+                <!-- Factories -->
+
+                <rect x="700" y="290"
+                      width="240" height="75"
+                      rx="5"
+                      fill="#f8f7f4"
+                      stroke="#c9c4bc"/>
+
+                <!-- Monthly Targets -->
+
+                <rect x="700" y="125"
+                      width="240" height="85"
+                      rx="5"
+                      fill="#eee8e0"
+                      stroke="#762e3e"/>
+
+                <!-- Entity Names -->
+
+                <g font-family="DM Sans, Arial, sans-serif"
+                   font-size="17"
+                   font-weight="600"
+                   text-anchor="middle"
+                   fill="#202529">
+
+                    <text x="120" y="70">
+                        Customers
+                    </text>
+
+                    <text x="120" y="215">
+                        Freight Rates
+                    </text>
+
+                    <text x="450" y="155" fill="white">
+                        Shipments
+                    </text>
+
+                    <text x="450" y="320">
+                        Products
+                    </text>
+
+                    <text x="820" y="320">
+                        Factories
+                    </text>
+
+                    <text x="820" y="155">
+                        Monthly Targets
+                    </text>
+
+                </g>
+
+                <!-- Entity Descriptions -->
+
+                <g font-family="DM Sans, Arial, sans-serif"
+                   font-size="12"
+                   fill="#62676b"
+                   text-anchor="middle">
+
+                    <text x="120" y="92">
+                        Customer attributes
+                    </text>
+
+                    <text x="120" y="237">
+                        Carrier and transit benchmarks
+                    </text>
+
+                    <text x="450" y="180" fill="#f5e3e7">
+                        Transactional source
+                    </text>
+
+                    <text x="450" y="342">
+                        Product attributes
+                    </text>
+
+                    <text x="820" y="342">
+                        Factory attributes
+                    </text>
+
+                    <text x="820" y="180">
+                        Separate data source
+                    </text>
+
+                </g>
+
+                <!-- Relationship Labels -->
+
+                <g font-family="DM Sans, Arial, sans-serif"
+                   font-size="11"
+                   fill="#62676b"
+                   text-anchor="middle">
+
+                    <text x="285" y="63">
+                        CUSTOMER_ID
+                    </text>
+
+                    <text x="285" y="237">
+                        CARRIER_ID
+                    </text>
+
+                    <text x="505" y="255">
+                        PRODUCT_ID
+                    </text>
+
+                    <text x="625" y="312">
+                        FACTORY_ID
+                    </text>
+
+                    <text x="625" y="157" fill="#762e3e">
+                        Region + Month
+                    </text>
+
+                </g>
+
+            </svg>
+
+            <div class="legend">
+
+                <div class="legend-item">
+                    <span class="legend-line"></span>
+                    Logical relationship
                 </div>
 
-                <a
-                    href="https://public.tableau.com/views/LogisticsCommandCenter/LogisticsCommandCenter"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Open in Tableau Public ↗
+                <div class="legend-item">
+                    <span class="legend-line dashed"></span>
+                    Cross-source data blending
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Primary Table</th>
+                        <th>Related Table</th>
+                        <th>Relationship Field</th>
+                        <th>Analytical Purpose</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Shipments</td>
+                        <td>Customers</td>
+                        <td>CUSTOMER_ID</td>
+                        <td>Customer-level revenue and cohort analysis</td>
+                    </tr>
+
+                    <tr>
+                        <td>Shipments</td>
+                        <td>Freight Rates</td>
+                        <td>CARRIER_ID</td>
+                        <td>Carrier analysis and transit benchmarks</td>
+                    </tr>
+
+                    <tr>
+                        <td>Shipments</td>
+                        <td>Products</td>
+                        <td>PRODUCT_ID</td>
+                        <td>Product contribution and Pareto analysis</td>
+                    </tr>
+
+                    <tr>
+                        <td>Products</td>
+                        <td>Factories</td>
+                        <td>FACTORY_ID</td>
+                        <td>Connect product and factory information</td>
+                    </tr>
+
+                    <tr>
+                        <td>Shipment Actuals</td>
+                        <td>Monthly Targets</td>
+                        <td>Region and Month</td>
+                        <td>Actual-versus-target revenue comparisons</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note">
+            Monthly targets are blended as a separate source
+            rather than joined directly to shipment-level
+            records. The workbook also contains an auxiliary
+            navigation data source.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     METHODOLOGY
+============================== -->
+
+<section id="methodology">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            04 / Analytical Approach
+        </div>
+
+        <h2>
+            From Raw Data to Business Intelligence
+        </h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <h3>Business Requirements</h3>
+
+                <p>
+                    Identified the analytical objectives across
+                    customer performance, transportation,
+                    delivery operations, and revenue monitoring.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>Exploratory Data Assessment</h3>
+
+                <p>
+                    Evaluated dataset structure, record
+                    granularity, identifier coverage, date
+                    fields, and target availability before
+                    developing visualizations.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>Data Quality and Validation</h3>
+
+                <p>
+                    Investigated potential duplicate records,
+                    unmatched identifiers, incomplete delivery
+                    dates, and missing performance targets.
+                    Considered how these issues could affect
+                    KPI accuracy and interpretation.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>Relationship-Based Data Modeling</h3>
+
+                <p>
+                    Established relationships between transactional
+                    and reference datasets and used cross-source
+                    blending to compare monthly revenue actuals
+                    against targets.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>Calculation Development</h3>
+
+                <p>
+                    Developed calculated fields, FIXED
+                    level-of-detail expressions, conditional
+                    calculations, and table calculations to
+                    support the required business metrics.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h3>Interactive Dashboard Design</h3>
+
+                <p>
+                    Implemented parameter-driven navigation,
+                    dynamic zone visibility, metric switching,
+                    and dashboard actions within a single
+                    analytical command center.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     DATA QUALITY
+============================== -->
+
+<section class="alt">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            05 / Data Quality
+        </div>
+
+        <h2>
+            Establishing Trustworthy Measures
+        </h2>
+
+        <p class="section-description">
+            Reliable business intelligence depends on
+            understanding the quality, completeness, and
+            granularity of the underlying source data.
+            The following calculation safeguards and
+            validation considerations support more
+            meaningful performance reporting.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Data Quality Consideration</th>
+                        <th>Analytical Approach</th>
+                        <th>Business Impact</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Repeated Shipment IDs</td>
+
+                        <td>
+                            Monthly shipment volume uses
+                            COUNTD(SHIPMENT_ID), while the
+                            delivery status visualization
+                            uses shipment record counts.
+                            Repeated identifiers still
+                            require grain-level validation.
+                        </td>
+
+                        <td>
+                            Distinguishes unique shipment
+                            activity from underlying
+                            transaction records.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Missing Delivery Dates</td>
+
+                        <td>
+                            Transit duration and on-time
+                            score calculations return null
+                            when the necessary delivery
+                            timing is unavailable.
+                        </td>
+
+                        <td>
+                            Prevents incomplete shipments
+                            from automatically being
+                            classified as late deliveries.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Different Data Granularity</td>
+
+                        <td>
+                            Align shipment and target
+                            data at monthly and regional
+                            reporting levels through
+                            data blending.
+                        </td>
+
+                        <td>
+                            Supports meaningful actual-
+                            versus-target comparisons.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Zero Denominators</td>
+
+                        <td>
+                            Conditional denominator
+                            checks in freight efficiency,
+                            margin, and cohort revenue
+                            calculations.
+                        </td>
+
+                        <td>
+                            Prevents invalid division
+                            and misleading ratios.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Unmatched Identifiers</td>
+
+                        <td>
+                            Evaluate customer and product
+                            identifier coverage across
+                            transactional and reference
+                            datasets.
+                        </td>
+
+                        <td>
+                            Identifies potential gaps
+                            in customer and product-level
+                            reporting.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Missing Regional Targets</td>
+
+                        <td>
+                            Evaluate target availability
+                            before interpreting regional
+                            performance variances.
+                        </td>
+
+                        <td>
+                            Avoids interpreting unavailable
+                            targets as zero targets.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     CALCULATED FIELDS
+============================== -->
+
+<section id="calculations">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            06 / Analytical Engineering
+        </div>
+
+        <h2>
+            The Calculations Behind the Dashboard
+        </h2>
+
+        <p class="section-description">
+            The analytical solution uses calculated fields,
+            aggregation logic, level-of-detail expressions,
+            parameter-driven calculations, and table
+            calculations to translate transactional data
+            into meaningful business measures.
+        </p>
+
+        <div class="grid two">
+
+            <!-- Revenue -->
+
+            <article class="card">
+
+                <div class="formula-label">
+                    Row-Level Calculation
+                </div>
+
+                <h3>Revenue</h3>
+
+                <pre><code>[QUANTITY] * [UNIT_VALUE_USD]</code></pre>
+
+                <p>
+                    Calculates transactional revenue using
+                    shipment quantity and unit value in USD.
+                </p>
+
+            </article>
+
+
+            <!-- Customer Lifetime Value -->
+
+            <article class="card">
+
+                <div class="formula-label">
+                    FIXED LOD Expression
+                </div>
+
+                <h3>Customer Lifetime Value</h3>
+
+                <pre><code>{ FIXED [CUSTOMER_ID] :
+    SUM([Revenue])
+}</code></pre>
+
+                <p>
+                    Aggregates observed revenue at the
+                    individual customer level, supporting
+                    customer contribution analysis.
+                    This measures historical customer
+                    revenue rather than predicted future
+                    lifetime value.
+                </p>
+
+            </article>
+
+
+            <!-- Transit Duration -->
+
+            <article class="card">
+
+                <div class="formula-label">
+                    Date Calculation
+                </div>
+
+                <h3>Transit Days</h3>
+
+                <pre><code>IF NOT ISNULL([DELIVERED_DATE]) THEN
+
+    DATEDIFF(
+        'day',
+        [SHIPMENT_DATE],
+        [DELIVERED_DATE]
+    )
+
+END</code></pre>
+
+                <p>
+                    Measures elapsed days between shipment
+                    and delivery dates while excluding
+                    records without a known delivery date.
+                </p>
+
+            </article>
+
+
+            <!-- On-Time Performance -->
+
+            <article class="card">
+
+                <div class="formula-label">
+                    Conditional Calculation
+                </div>
+
+                <h3>On-Time Flag</h3>
+
+                <pre><code>IF ISNULL([Transit Days]) THEN
+    NULL
+ELSE
+    [Transit Days] &lt;= [TRANSIT_DAYS_AVG]
+END</code></pre>
+
+                <p>
+                    Compares actual transit duration against
+                    the carrier's average transit benchmark.
+                    This represents benchmark attainment
+                    rather than a confirmed contractual SLA.
+                </p>
+
+            </article>
+
+
+            <!-- Cohort Analysis -->
+
+            <article class="card">
+
+                <div class="formula-label">
+                    Aggregate Calculation
+                </div>
+
+                <h3>Average Cohort Revenue</h3>
+
+                <pre><code>IF COUNTD([CUSTOMER_ID]) &gt; 0 THEN
+
+    SUM([Revenue]) /
+    COUNTD([CUSTOMER_ID])
+
+END</code></pre>
+
+                <p>
+                    Measures average revenue per observed
+                    customer across signup cohorts and
+                    shipment months. This supports the
+                    analysis of cohort spending behavior.
+                </p>
+
+            </article>
+
+
+            <!-- Dynamic Metrics -->
+
+            <article class="card">
+
+                <div class="formula-label">
+                    Parameter-Driven Calculation
+                </div>
+
+                <h3>Dynamic Metric Selection</h3>
+
+                <pre><code>CASE [Metric Selector]
+
+    WHEN "Revenue" THEN
+        SUM([Revenue])
+
+    WHEN "Volume" THEN
+        SUM([QUANTITY])
+
+    WHEN "Freight Cost" THEN
+        SUM([FREIGHT_COST_USD])
+
+END</code></pre>
+
+                <p>
+                    Allows users to switch a single trend
+                    visualization between revenue, quantity
+                    volume, and freight expenditure without
+                    requiring separate worksheets for each
+                    measure.
+                </p>
+
+            </article>
+
+
+            <!-- Pareto -->
+
+            <article class="card">
+
+                <div class="formula-label">
+                    Table Calculation
+                </div>
+
+                <h3>Cumulative Revenue Percentage</h3>
+
+                <pre><code>RUNNING_SUM(SUM([Revenue]))
+/
+WINDOW_SUM(SUM([Revenue]))</code></pre>
+
+                <p>
+                    Calculates cumulative product revenue
+                    contribution to support Pareto analysis
+                    and the identification of products
+                    contributing to the leading 80% of
+                    revenue.
+                </p>
+
+            </article>
+
+
+            <!-- Freight Efficiency -->
+
+            <article class="card">
+
+                <div class="formula-label">
+                    Financial Performance Ratio
+                </div>
+
+                <h3>Cost Efficiency Ratio</h3>
+
+                <pre><code>IF SUM([Revenue]) &gt; 0 THEN
+
+    SUM([FREIGHT_COST_USD])
+    /
+    SUM([Revenue])
+
+END</code></pre>
+
+                <p>
+                    Evaluates freight expenditure relative
+                    to revenue, providing a measure of
+                    transportation cost intensity.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Additional Measures</th>
+                        <th>Calculation Methodology</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Revenue Variance</td>
+
+                        <td>
+                            Actual revenue minus blended
+                            target revenue, supporting
+                            above-target, below-target,
+                            and on-target classifications.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Profit Margin</td>
+
+                        <td>
+                            Revenue less freight expenditure,
+                            divided by revenue. This is a
+                            freight-adjusted margin proxy,
+                            not full accounting profit.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>On-Time Score</td>
+
+                        <td>
+                            A value of 1 for shipments meeting
+                            the transit benchmark, 0 otherwise,
+                            and null when transit duration
+                            is unavailable.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Signup Cohort</td>
+
+                        <td>
+                            Groups customers by signup year
+                            and quarter to analyze spending
+                            patterns across different
+                            acquisition periods.
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Annual KPI Benchmarks</td>
+
+                        <td>
+                            FIXED year-level calculations
+                            for revenue, freight expenditure,
+                            average transit days, and
+                            average on-time score.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note">
+            Formulas are presented in readable form using
+            descriptive field captions. Tableau's internal
+            field identifiers have been omitted.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     DASHBOARD ANALYTICAL AREAS
+============================== -->
+
+<section id="analysis" class="alt">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            07 / Dashboard Experience
+        </div>
+
+        <h2>
+            Four Analytical Perspectives
+        </h2>
+
+        <p class="section-description">
+            Rather than developing disconnected dashboards,
+            the Logistics Command Center organizes multiple
+            analytical perspectives into a single interactive
+            reporting environment.
+        </p>
+
+        <div class="grid two">
+
+            <!-- CUSTOMER INSIGHTS -->
+
+            <article class="card analysis-card">
+
+                <div class="analysis-label">
+                    01 / Customer Insights
+                </div>
+
+                <h3>
+                    Customer Value and Cohort Behavior
+                </h3>
+
+                <p>
+                    Evaluates historical customer revenue
+                    contribution and purchasing patterns
+                    across acquisition cohorts.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Top 5 Customers by Revenue
+                    </li>
+
+                    <li>
+                        Customer Lifetime Value Analysis
+                    </li>
+
+                    <li>
+                        Highest-Value Customer Highlighting
+                    </li>
+
+                    <li>
+                        Average Cohort Revenue Heatmap
+                    </li>
+
+                </ul>
+
+                <div class="business-value">
+
+                    <strong>Business Application</strong>
+
+                    <p>
+                        Supports customer prioritization
+                        and investigation of spending
+                        patterns across customer groups.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- DELIVERY PERFORMANCE -->
+
+            <article class="card analysis-card">
+
+                <div class="analysis-label">
+                    02 / Delivery Performance
+                </div>
+
+                <h3>
+                    Shipment Activity and Delivery Status
+                </h3>
+
+                <p>
+                    Examines shipment activity and
+                    delivery performance using
+                    volume, status, and transit
+                    duration information.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Monthly Shipment Volume
+                    </li>
+
+                    <li>
+                        Distinct Shipment Count
+                    </li>
+
+                    <li>
+                        Delivery Status Breakdown
+                    </li>
+
+                    <li>
+                        Transit Benchmark Attainment
+                    </li>
+
+                </ul>
+
+                <div class="business-value">
+
+                    <strong>Business Application</strong>
+
+                    <p>
+                        Supports identification of
+                        fulfillment trends and delivery
+                        exceptions requiring further
+                        operational investigation.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- FREIGHT AND LOGISTICS -->
+
+            <article class="card analysis-card">
+
+                <div class="analysis-label">
+                    03 / Freight & Logistics
+                </div>
+
+                <h3>
+                    Carrier Costs and Transportation Expenditure
+                </h3>
+
+                <p>
+                    Provides visibility into transportation
+                    expenditure across carriers and
+                    reporting periods.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Freight Cost by Carrier
+                    </li>
+
+                    <li>
+                        Monthly Carrier Cost Trends
+                    </li>
+
+                    <li>
+                        Running Freight Cost
+                    </li>
+
+                    <li>
+                        Freight Expenditure Relative to Revenue
+                    </li>
+
+                </ul>
+
+                <div class="business-value">
+
+                    <strong>Business Application</strong>
+
+                    <p>
+                        Supports transportation cost
+                        reviews and identification
+                        of carriers requiring further
+                        performance evaluation.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- REVENUE PERFORMANCE -->
+
+            <article class="card analysis-card">
+
+                <div class="analysis-label">
+                    04 / Revenue Performance
+                </div>
+
+                <h3>
+                    Revenue Targets, Trends and Product Contribution
+                </h3>
+
+                <p>
+                    Evaluates commercial performance
+                    against monthly regional targets
+                    and examines product contribution.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Regional Actual vs Target Revenue
+                    </li>
+
+                    <li>
+                        Monthly Revenue Variance
+                    </li>
+
+                    <li>
+                        Dynamic Metric Trend
+                    </li>
+
+                    <li>
+                        Product Pareto Analysis
+                    </li>
+
+                </ul>
+
+                <div class="business-value">
+
+                    <strong>Business Application</strong>
+
+                    <p>
+                        Supports regional performance
+                        monitoring and identification
+                        of products contributing most
+                        significantly to revenue.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     ADVANCED TABLEAU FEATURES
+============================== -->
+
+<section>
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            08 / Tableau Implementation
+        </div>
+
+        <h2>
+            Beyond Static Visualizations
+        </h2>
+
+        <p class="section-description">
+            The command center incorporates advanced
+            Tableau functionality to create a responsive
+            analytical experience with reusable
+            visualizations and interactive reporting.
+        </p>
+
+        <div class="grid three">
+
+            <article class="card">
+
+                <h3>Dynamic Zone Visibility</h3>
+
+                <p>
+                    Category-specific Boolean calculations
+                    and the navigation selector determine
+                    which analytical sections are visible
+                    within the command center.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Parameter-Driven Analytics</h3>
+
+                <p>
+                    Metric selection allows users to switch
+                    between revenue, quantity volume, and
+                    freight cost within a reusable trend
+                    visualization.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Level-of-Detail Expressions</h3>
+
+                <p>
+                    FIXED expressions calculate customer-level
+                    historical revenue and annual performance
+                    benchmarks at defined levels of detail.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Interactive Dashboard Actions</h3>
+
+                <p>
+                    Regional click filtering, carrier hover
+                    highlighting, and sidebar parameter
+                    actions support focused data exploration.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Advanced Table Calculations</h3>
+
+                <p>
+                    Running totals and cumulative percentage
+                    calculations support freight expenditure
+                    monitoring and product Pareto analysis.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Custom KPI Experience</h3>
+
+                <p>
+                    A Tableau visualization extension combines
+                    monthly measures with annual benchmarks
+                    for revenue, freight expenditure, transit
+                    duration, and on-time performance.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     BUSINESS APPLICATIONS
+============================== -->
+
+<section class="alt">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            09 / Business Applications
+        </div>
+
+        <h2>
+            Turning Analytics into Decisions
+        </h2>
+
+        <p class="section-description">
+            The command center provides an analytical
+            foundation for identifying performance
+            differences, investigating operational
+            exceptions, and prioritizing business
+            opportunities.
+        </p>
+
+        <div class="grid two">
+
+            <article class="card">
+
+                <h3>Customer Strategy</h3>
+
+                <p>
+                    Investigate high-revenue customers
+                    and differences in cohort spending
+                    before developing targeted customer
+                    engagement initiatives.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Operational Efficiency</h3>
+
+                <p>
+                    Investigate shipments that exceed
+                    carrier transit benchmarks and assess
+                    incomplete delivery records to better
+                    understand operational exceptions.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Freight Cost Optimization</h3>
+
+                <p>
+                    Evaluate carrier expenditure alongside
+                    shipment quantities and delivery
+                    performance before making transportation
+                    or sourcing decisions.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Revenue Planning</h3>
+
+                <p>
+                    Investigate regional revenue shortfalls
+                    where valid targets are available
+                    and assess product-level revenue
+                    concentration.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="callout">
+
+            <h3>
+                Analytical Limitations
+            </h3>
+
+            <p>
+                The customer lifetime value calculation
+                represents observed historical revenue,
+                rather than a predictive estimate.
+                Cohort analysis measures average customer
+                revenue rather than retention rate.
+                The on-time measure compares transit duration
+                with carrier averages rather than contractual
+                delivery commitments.
+            </p>
+
+            <p>
+                Additionally, the freight-adjusted margin
+                calculation does not account for every
+                operating expense. Missing identifiers,
+                incomplete delivery records, and unavailable
+                regional targets should be considered when
+                interpreting business performance.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     TECHNICAL CAPABILITIES
+============================== -->
+
+<section>
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            10 / Technical Capabilities
+        </div>
+
+        <h2>
+            Skills Demonstrated
+        </h2>
+
+        <div class="tags">
+
+            <span class="tag">Tableau Desktop</span>
+
+            <span class="tag">Tableau Public</span>
+
+            <span class="tag">Data Modeling</span>
+
+            <span class="tag">Data Relationships</span>
+
+            <span class="tag">Data Blending</span>
+
+            <span class="tag">Data Validation</span>
+
+            <span class="tag">Exploratory Data Analysis</span>
+
+            <span class="tag">Calculated Fields</span>
+
+            <span class="tag">FIXED LOD Expressions</span>
+
+            <span class="tag">Table Calculations</span>
+
+            <span class="tag">Dynamic Zone Visibility</span>
+
+            <span class="tag">Parameter Actions</span>
+
+            <span class="tag">Dashboard Actions</span>
+
+            <span class="tag">KPI Development</span>
+
+            <span class="tag">Cohort Analysis</span>
+
+            <span class="tag">Pareto Analysis</span>
+
+            <span class="tag">Dual-Axis Visualizations</span>
+
+            <span class="tag">Retail Analytics</span>
+
+            <span class="tag">Supply Chain Analytics</span>
+
+            <span class="tag">Data Storytelling</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     PROJECT REFLECTION
+============================== -->
+
+<section>
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            11 / Project Reflection
+        </div>
+
+        <div class="conclusion">
+
+            <h2>
+                More Than a Dashboard.
+            </h2>
+
+            <p>
+                The Logistics Command Center demonstrates
+                my ability to approach a business problem
+                from both an analytical and technical
+                perspective.
+            </p>
+
+            <p>
+                By evaluating source data quality,
+                establishing relationships across multiple
+                datasets, developing reusable calculations,
+                and implementing advanced Tableau
+                functionality, I created a centralized
+                business intelligence solution that
+                connects commercial and operational
+                performance.
+            </p>
+
+            <p>
+                The project highlights the importance
+                of understanding data granularity,
+                selecting meaningful performance measures,
+                and designing interactive reporting
+                experiences around business requirements.
+            </p>
+
+            <div class="actions">
+
+                <a class="btn primary" href="#dashboard">
+                    Explore Dashboard ↑
+                </a>
+
+                <a class="btn" href="/#portfolio">
+                    View Other Projects
                 </a>
 
             </div>
 
-            <div class="tableau-container">
-
-                <tableau-viz
-                    id="logisticsDashboard"
-                    src="https://public.tableau.com/views/LogisticsCommandCenter/LogisticsCommandCenter"
-                    width="100%"
-                    height="1107"
-                    toolbar="bottom"
-                    hide-tabs>
-                </tableau-viz>
-
-            </div>
-
-            <p class="dashboard-note">
-                For the best experience, explore the dashboard
-                on a desktop or open it directly in Tableau Public.
-            </p>
-
         </div>
 
-    </section>
+        <p class="note">
+            Independent portfolio case study originating
+            from a technical recruitment assessment.
+            Presented as a demonstration of analytical
+            and business intelligence capabilities,
+            not as an official company reporting
+            solution or employee project.
+        </p>
 
+    </div>
 
-    <!-- BUSINESS OBJECTIVES -->
+</section>
 
-    <section class="section">
-        <div class="container">
+</main>
 
-            <div class="section-number">
-                03 / Business Objectives
-            </div>
 
-            <h2 class="section-title">
-                Questions Driving the Analysis
-            </h2>
+<!-- ==============================
+     FOOTER
+============================== -->
 
-            <div class="grid-two">
+<footer>
 
-                <div class="card">
-                    <div class="card-number">01</div>
-                    <h3>Customer Performance</h3>
-                    <p>
-                        Which customers contribute the most value,
-                        and what patterns can be identified in
-                        customer retention and purchasing behavior?
-                    </p>
-                </div>
+    <div class="wrap footer-inner">
 
-                <div class="card">
-                    <div class="card-number">02</div>
-                    <h3>Delivery Efficiency</h3>
-                    <p>
-                        How consistently are shipments delivered
-                        on time, and where do opportunities exist
-                        to improve fulfillment performance?
-                    </p>
-                </div>
+        <span>
+            © 2026 Ella Mahalia Simeon · Data Analytics Portfolio
+        </span>
 
-                <div class="card">
-                    <div class="card-number">03</div>
-                    <h3>Freight Expenditure</h3>
-                    <p>
-                        How do freight costs vary across carriers
-                        and reporting periods, and which areas
-                        warrant further investigation?
-                    </p>
-                </div>
+        <a href="/#portfolio">
+            ← Back to Portfolio
+        </a>
 
-                <div class="card">
-                    <div class="card-number">04</div>
-                    <h3>Revenue Performance</h3>
-                    <p>
-                        How does actual revenue compare with
-                        business targets, and which products
-                        contribute most significantly to sales?
-                    </p>
-                </div>
+    </div>
 
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- METHODOLOGY -->
-
-    <section class="section" id="methodology">
-        <div class="container">
-
-            <div class="section-number">
-                04 / Project Methodology
-            </div>
-
-            <h2 class="section-title">
-                From Raw Data to Business Intelligence
-            </h2>
-
-            <p class="section-description">
-                The project follows an analytical workflow
-                focused on understanding the business requirements,
-                evaluating source data, establishing relationships,
-                and translating results into an interactive
-                reporting solution.
-            </p>
-
-            <div class="timeline">
-
-                <div class="timeline-item">
-                    <h3>Business Requirement Analysis</h3>
-                    <p>
-                        Identified the primary business questions
-                        and analytical requirements across customer,
-                        revenue, freight, and delivery operations.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <h3>Exploratory Data Assessment</h3>
-                    <p>
-                        Examined dataset structure, field
-                        completeness, identifiers, date fields,
-                        and potential inconsistencies to understand
-                        the reliability of the available data.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <h3>Data Quality Evaluation</h3>
-                    <p>
-                        Investigated duplicate records, unmatched
-                        identifiers, missing values, and gaps in
-                        target data, considering their potential
-                        effects on downstream calculations.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <h3>Data Modeling</h3>
-                    <p>
-                        Connected operational datasets through
-                        relevant relationships to support analysis
-                        across multiple business dimensions while
-                        considering differences in data granularity.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <h3>KPI & Dashboard Development</h3>
-                    <p>
-                        Developed calculated fields, performance
-                        indicators, visualizations, and dashboard
-                        navigation to present business information
-                        in a structured analytical experience.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <h3>Interpretation & Business Application</h3>
-                    <p>
-                        Evaluated how the dashboard could support
-                        performance monitoring, operational
-                        investigations, and business decision-making.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- DATA QUALITY -->
-
-    <section class="section">
-        <div class="container">
-
-            <div class="section-number">
-                05 / Data Quality
-            </div>
-
-            <h2 class="section-title">
-                Establishing Reliable Analytics
-            </h2>
-
-            <p class="section-description">
-                Before developing the dashboard, the source data
-                was evaluated for potential issues that could
-                affect reporting accuracy and the interpretation
-                of business performance.
-            </p>
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>Data Quality Issue</th>
-                            <th>Potential Business Impact</th>
-                            <th>Validation Consideration</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>Duplicate Shipment IDs</td>
-                            <td>
-                                Potential overstatement of shipment
-                                volume or financial metrics.
-                            </td>
-                            <td>
-                                Assess record granularity and
-                                distinguish duplicate records
-                                from valid shipment line items.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Unmatched Customer IDs</td>
-                            <td>
-                                Incomplete customer-level
-                                reporting and segmentation.
-                            </td>
-                            <td>
-                                Evaluate identifier coverage
-                                across customer and shipment data.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Missing Product Identifiers</td>
-                            <td>
-                                Incomplete product contribution
-                                and revenue analysis.
-                            </td>
-                            <td>
-                                Evaluate the impact of unmatched
-                                records on product-level reporting.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Incomplete Delivery Dates</td>
-                            <td>
-                                Potential distortion of delivery
-                                performance and transit calculations.
-                            </td>
-                            <td>
-                                Distinguish completed shipments
-                                from records with unavailable
-                                delivery information.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Missing Regional Targets</td>
-                            <td>
-                                Incomplete actual-versus-target
-                                performance comparisons.
-                            </td>
-                            <td>
-                                Avoid interpreting unavailable
-                                targets as zero performance.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- DATA MODEL -->
-
-    <section class="section" id="data-model">
-        <div class="container">
-
-            <div class="section-number">
-                06 / Data Architecture
-            </div>
-
-            <h2 class="section-title">
-                Building a Connected Data Model
-            </h2>
-
-            <p class="section-description">
-                The analytical model brings together six data
-                sources representing different aspects of retail
-                and logistics operations. Shipment information
-                serves as a central source of transactional
-                activity, supported by related business datasets
-                and monthly performance targets.
-            </p>
-
-            <div class="model-container">
-
-                <div class="model-heading">
-                    Conceptual Analytical Data Model
-                </div>
-
-                <div class="fact-table">
-                    <h3>Shipments</h3>
-                    <p>Central Transactional Dataset</p>
-                </div>
-
-                <div class="model-connector"></div>
-
-                <div class="dimension-grid">
-
-                    <div class="dimension">
-                        <h4>Customers</h4>
-                        <p>Customer Attributes</p>
-                    </div>
-
-                    <div class="dimension">
-                        <h4>Products</h4>
-                        <p>Product Information</p>
-                    </div>
-
-                    <div class="dimension">
-                        <h4>Factories</h4>
-                        <p>Factory Information</p>
-                    </div>
-
-                    <div class="dimension">
-                        <h4>Freight Rates</h4>
-                        <p>Transportation Costs</p>
-                    </div>
-
-                    <div class="dimension">
-                        <h4>Monthly Targets</h4>
-                        <p>Performance Benchmarks</p>
-                    </div>
-
-                </div>
-
-                <p class="model-note">
-                    Conceptual representation of the six
-                    integrated data sources, rather than a
-                    physical database relationship diagram.
-                </p>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- ANALYTICAL AREAS -->
-
-    <section class="section" id="insights">
-        <div class="container">
-
-            <div class="section-number">
-                07 / Analytical Experience
-            </div>
-
-            <h2 class="section-title">
-                Four Perspectives. One Command Center.
-            </h2>
-
-            <p class="section-description">
-                The dashboard organizes business performance
-                into four analytical areas, allowing users
-                to explore both commercial results and
-                operational efficiency.
-            </p>
-
-            <div class="grid-two">
-
-                <div class="card analysis-card">
-
-                    <div class="analysis-label">
-                        CUSTOMER INTELLIGENCE
-                    </div>
-
-                    <h3>Customer Insights</h3>
-
-                    <p>
-                        Evaluates customer contribution and
-                        purchasing behavior to support a
-                        better understanding of customer
-                        value and retention.
-                    </p>
-
-                    <ul>
-                        <li>Customer lifetime value</li>
-                        <li>Top-performing customers</li>
-                        <li>Cohort retention analysis</li>
-                        <li>Customer purchasing patterns</li>
-                    </ul>
-
-                </div>
-
-                <div class="card analysis-card">
-
-                    <div class="analysis-label">
-                        OPERATIONAL PERFORMANCE
-                    </div>
-
-                    <h3>Delivery Performance</h3>
-
-                    <p>
-                        Examines fulfillment activity and
-                        delivery efficiency to identify
-                        patterns in shipment performance.
-                    </p>
-
-                    <ul>
-                        <li>Shipment volume</li>
-                        <li>On-time delivery performance</li>
-                        <li>Average transit duration</li>
-                        <li>Delivery status analysis</li>
-                    </ul>
-
-                </div>
-
-                <div class="card analysis-card">
-
-                    <div class="analysis-label">
-                        TRANSPORTATION ANALYTICS
-                    </div>
-
-                    <h3>Freight & Logistics</h3>
-
-                    <p>
-                        Provides visibility into transportation
-                        expenditure and carrier performance
-                        to support logistics cost evaluation.
-                    </p>
-
-                    <ul>
-                        <li>Freight cost by carrier</li>
-                        <li>Monthly freight expenditure</li>
-                        <li>Cumulative freight costs</li>
-                        <li>Transportation cost trends</li>
-                    </ul>
-
-                </div>
-
-                <div class="card analysis-card">
-
-                    <div class="analysis-label">
-                        COMMERCIAL PERFORMANCE
-                    </div>
-
-                    <h3>Revenue Performance</h3>
-
-                    <p>
-                        Evaluates commercial performance
-                        against established targets and
-                        examines the contribution of products
-                        to overall revenue.
-                    </p>
-
-                    <ul>
-                        <li>Actual versus target revenue</li>
-                        <li>Monthly revenue trends</li>
-                        <li>Product contribution analysis</li>
-                        <li>Pareto analysis</li>
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- BUSINESS RECOMMENDATIONS -->
-
-    <section class="section">
-        <div class="container">
-
-            <div class="section-number">
-                08 / Business Applications
-            </div>
-
-            <h2 class="section-title">
-                Turning Analytics into Action
-            </h2>
-
-            <p class="section-description">
-                The dashboard can support the following
-                business actions and areas of further
-                investigation.
-            </p>
-
-            <div class="grid-two">
-
-                <div class="card">
-                    <h3>Strengthen Customer Retention</h3>
-                    <p>
-                        Use customer value and retention
-                        analysis to identify segments that
-                        may benefit from targeted engagement
-                        and retention initiatives.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Improve Delivery Operations</h3>
-                    <p>
-                        Investigate recurring delivery delays
-                        and differences in transit performance
-                        to identify potential fulfillment
-                        improvements.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Evaluate Transportation Costs</h3>
-                    <p>
-                        Compare carrier expenditure alongside
-                        shipment volume and service performance
-                        when evaluating transportation
-                        efficiency.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Improve Revenue Monitoring</h3>
-                    <p>
-                        Track actual performance against
-                        available targets and prioritize
-                        further analysis of products with
-                        significant revenue contributions.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- TECHNICAL SKILLS -->
-
-    <section class="section">
-        <div class="container">
-
-            <div class="section-number">
-                09 / Technical Capabilities
-            </div>
-
-            <h2 class="section-title">
-                Skills Demonstrated
-            </h2>
-
-            <div class="tags">
-
-                <span class="tag">Tableau Desktop</span>
-                <span class="tag">Tableau Public</span>
-                <span class="tag">Data Modeling</span>
-                <span class="tag">Data Relationships</span>
-                <span class="tag">Calculated Fields</span>
-                <span class="tag">KPI Development</span>
-                <span class="tag">Data Validation</span>
-                <span class="tag">Exploratory Data Analysis</span>
-                <span class="tag">Cohort Analysis</span>
-                <span class="tag">Pareto Analysis</span>
-                <span class="tag">Dashboard Design</span>
-                <span class="tag">Business Intelligence</span>
-                <span class="tag">Customer Analytics</span>
-                <span class="tag">Supply Chain Analytics</span>
-                <span class="tag">Data Storytelling</span>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- CONCLUSION -->
-
-    <section class="section">
-        <div class="container">
-
-            <div class="section-number">
-                10 / Project Takeaways
-            </div>
-
-            <div class="conclusion-box">
-
-                <h2>
-                    Beyond the Dashboard.
-                </h2>
-
-                <p>
-                    This project demonstrates my ability to
-                    approach a business problem from both
-                    a technical and analytical perspective.
-                    By evaluating source data quality,
-                    connecting multiple datasets, developing
-                    meaningful performance indicators, and
-                    designing an interactive reporting
-                    experience, I created a solution that
-                    brings together commercial and operational
-                    perspectives within a single business
-                    intelligence environment.
-                </p>
-
-                <div class="hero-actions">
-
-                    <a
-                        href="#dashboard"
-                        class="button button-primary"
-                    >
-                        Explore Dashboard ↑
-                    </a>
-
-                    <a
-                        href="/#portfolio"
-                        class="button button-secondary"
-                    >
-                        View Other Projects
-                    </a>
-
-                </div>
-
-            </div>
-
-            <p class="disclaimer">
-                This project originated as a technical analytics
-                case study completed during a recruitment
-                process. It is presented as an independent
-                demonstration of analytical and business
-                intelligence capabilities, not as an employee
-                project or an official company reporting solution.
-            </p>
-
-        </div>
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-        <div class="container footer-inner">
-
-            <span>
-                © 2026 Ella Mahalia Simeon.
-                All rights reserved.
-            </span>
-
-            <a href="/#portfolio" class="back-link">
-                ← Back to Portfolio
-            </a>
-
-        </div>
-    </footer>
+</footer>
 
 </body>
 </html>
