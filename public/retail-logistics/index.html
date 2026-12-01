@@ -416,11 +416,11 @@ h2 {
     position: relative;
     width: 100%;
     overflow: hidden;
+    aspect-ratio: 1920 / 1107;
     background: white;
     border: 1px solid #50575b;
     border-top: none;
     border-radius: 0 0 8px 8px;
-    min-height: 0;
 }
 
 .viz-scale {
@@ -934,28 +934,24 @@ footer a {
         </div>
 
         <div class="viz" id="dashboardWrapper">
+            <div class="viz-scale" id="dashboardScale">
+                <tableau-viz
+                id="logisticsDashboard"
+                src="https://public.tableau.com/views/LogisticsCommandCenter/LogisticsCommandCenter"
+                width="1920"
+                height="1107"
+                device="desktop"
+                toolbar="bottom"
+                hide-tabs>
+            </tableau-viz>
+            </div>
+        </div>
 
-    <div class="viz-scale" id="dashboardScale">
-
-        <tableau-viz
-            id="logisticsDashboard"
-            src="https://public.tableau.com/views/LogisticsCommandCenter/LogisticsCommandCenter"
-            width="1920"
-            height="1107"
-            device="desktop"
-            toolbar="bottom"
-            hide-tabs>
-        </tableau-viz>
-
-    </div>
-
-</div>
-
-<p class="dashboard-note">
-    The dashboard automatically scales to fit your screen.
-    For the best interactive experience, explore on a
-    desktop or open directly in Tableau Public.
-</p>
+        <p class="dashboard-note">
+            The dashboard scales to fit your screen. For larger text and detailed exploration, open it directly in Tableau Public.
+            If the KPI extension does not load, use
+            the full dashboard link above.
+        </p>
 
     </div>
 
@@ -2558,5 +2554,31 @@ END</code></pre>
 
 </footer>
 
+<script>
+    (() => {
+        const wrapper = document.getElementById("dashboardWrapper");
+        const canvas = document.getElementById("dashboardScale");
+        const width = 1920;
+        const height = 1107;
+        let lastWidth = -1;
+
+        function fitDashboard() {
+            const available = wrapper.clientWidth;
+            if (!available || available === lastWidth) return;
+            lastWidth = available;
+            const scale = Math.min(available / width, 1);
+            canvas.style.transform = `scale(${scale})`;
+            canvas.style.left = `${(available - width * scale) / 2}px`;
+            wrapper.style.height = `${Math.ceil(height * scale) + 1}px`;
+        }
+
+        fitDashboard();
+        window.addEventListener("resize", fitDashboard);
+        window.addEventListener("load", fitDashboard);
+        if (typeof ResizeObserver !== "undefined") {
+            new ResizeObserver(fitDashboard).observe(wrapper);
+        }
+    })();
+</script>
 </body>
 </html>
